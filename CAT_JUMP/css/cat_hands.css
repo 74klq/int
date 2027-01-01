@@ -1,0 +1,122 @@
+:root {
+  --paw-fur: #ff6b35;
+  --paw-pad: #ffd6e0;
+  --paw-bean: #ff8fab;
+  --paw-reach: -88px;
+}
+
+.game-paws {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-26px + env(safe-area-inset-bottom, 0px));
+  height: 170px;
+  z-index: 6;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.paw-control {
+  position: absolute;
+  bottom: 18px;
+  width: min(44vw, 184px);
+  height: 148px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.paw-control--left {
+  left: 12px;
+  --paw-tilt: 8deg;
+  --paw-punch-tilt: -10deg;
+}
+
+.paw-control--right {
+  right: 12px;
+  --paw-tilt: -8deg;
+  --paw-punch-tilt: 10deg;
+}
+
+.game-paw {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--paw-fur);
+  border: 4px solid var(--ink);
+  border-radius: 76px 76px 14px 14px;
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: rotate(var(--paw-tilt)) translateY(18px);
+  transition: transform 0.09s cubic-bezier(0.22, 1.35, 0.36, 1);
+  will-change: transform;
+}
+
+.game-paw::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 58px;
+  height: 44px;
+  transform: translateX(-50%);
+  background: var(--paw-pad);
+  border: 3.5px solid var(--ink);
+  border-radius: 50% 50% 42% 42%;
+  box-shadow:
+    -34px -4px 0 -8px var(--paw-bean),
+    34px -4px 0 -8px var(--paw-bean),
+    -14px -16px 0 -10px var(--paw-bean),
+    14px -16px 0 -10px var(--paw-bean);
+}
+
+.game-paw::after {
+  content: attr(data-key);
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.paw-control:active .game-paw,
+.paw-control.is-punching .game-paw {
+  transform: rotate(var(--paw-punch-tilt)) translateY(var(--paw-reach));
+}
+
+.paw-control:focus-visible .game-paw {
+  outline: 3px solid var(--accent-yellow);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .paw-control {
+    display: none;
+  }
+}
+
+.game-paws[data-pad="show"] .paw-control {
+  display: block;
+}
+
+.game-paws[data-pad="hide"] .paw-control {
+  display: none;
+}
+
+.game-paws[data-skin="cheese"] { --paw-fur: #ffae42; }
+.game-paws[data-skin="calico"] { --paw-fur: #fff8e7; }
+.game-paws[data-skin="tuxedo"] { --paw-fur: #262626; }
+.game-paws[data-skin="void"] { --paw-fur: #18181b; }
